@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wizball and 6581 period doubling</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17263c;
+      --muted: #455772;
+      --accent: #12645d;
+      --line: #d8e1eb;
+      --paper: #f4f7fa;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    header { padding: clamp(2rem, 7vw, 5rem) 0 2.5rem; background: #142840; color: #fff; }
+    .wrap { width: min(100% - 2rem, 66rem); margin-inline: auto; }
+    .eyebrow { color: #91e1cc; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2, h3 { line-height: 1.16; text-wrap: balance; }
+    h1 { margin: .4rem 0 1rem; font-size: clamp(2.2rem, 5.8vw, 4rem); letter-spacing: -.045em; }
+    h2 { margin-top: 0; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.15rem; }
+    p { max-width: 78ch; }
+    header p { color: #dce8f5; max-width: 69ch; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; list-style: none; padding: 0; margin: 1.35rem 0 0; }
+    nav a { color: #acf2df; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    main { padding-block: 2rem 3rem; }
+    section { margin-bottom: 1.5rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .8rem; background: #fff; }
+    figure { margin: 1.25rem 0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption, .note { color: var(--muted); font-size: .92rem; }
+    figcaption { margin-top: .55rem; }
+    audio { display: block; width: 100%; margin-block: .75rem; }
+    .players { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; }
+    .listening { padding: 1rem; background: #ecf7f4; border-radius: .55rem; }
+    .listening h3, .listening p { margin: .25rem 0; }
+    .schematic-scroll { overflow-x: auto; border: 1px solid var(--line); }
+    .schematic-scroll svg { display: block; width: 100%; min-width: 680px; height: auto; }
+    .schematic-callouts { fill: #142840; stroke: #fff; stroke-width: 5; }
+    .schematic-callouts text { fill: #fff; stroke: none; font-size: 38px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .schematic-leaders { fill: none; stroke: #142840; stroke-width: 5; }
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.25rem; align-items: start; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .93rem; }
+    caption { text-align: left; font-weight: 700; padding-bottom: .3rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: .45rem .55rem; text-align: right; }
+    th:first-child { text-align: left; }
+    thead { background: var(--paper); }
+    li + li { margin-top: .4rem; }
+    nav li + li { margin-top: 0; }
+    code { font-size: .94em; }
+    @media print {
+      header { background: white; color: var(--ink); padding: 0; }
+      header p, .eyebrow { color: var(--ink); }
+      nav, audio { display: none; }
+      figure, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">MOS 6581 R3 · chip 4383 · 6 December 2026</div>
+      <h1>Why Wizball drops an octave</h1>
+      <p>The 4383-tuned reSIDfp render adds a strong ~264 Hz undertone to the opening lead. The real 4383 and stock reSIDfp barely show it in the same passage. Changing the curve alone reproduces the effect.</p>
+      <nav aria-label="Report sections">
+        <ul>
+          <li><a href="#listen">Listen</a></li>
+          <li><a href="#evidence">Measurements</a></li>
+          <li><a href="#spectrograms">Real vs. tuned</a></li>
+          <li><a href="#schematic">6581 schematic</a></li>
+          <li><a href="#progress">Model progress</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="listen">
+      <h2>Hear the same passage three ways</h2>
+      <p>Martin Galway’s title music is HVSC subtune 4. These recordings use the same filtered-voice-only SID on the real PAL C64 and in VICE 3.10 VSID. The first section uses voice 1, resonance 15, and the low-pass, band-pass, and high-pass outputs together.</p>
+      <p>Each player contains the same aligned, level-matched <strong>0:00–1:39.5</strong> section. Listen around <strong>0:05.5</strong> for the octave-down burst in the tuned render.</p>
+      <div class="players">
+        <div class="listening">
+          <h3 id="real-player">Real 4383</h3>
+          <audio controls preload="none" aria-labelledby="real-player" src="audio/voice1_real_4383.flac"></audio>
+          <p class="note">PAL C64 · MOS 6581 R3</p>
+          <a href="audio/voice1_real_4383.flac" download>Download real 4383 FLAC</a>
+        </div>
+        <div class="listening">
+          <h3 id="stock-player">Stock reSIDfp</h3>
+          <audio controls preload="none" aria-labelledby="stock-player" src="audio/voice1_residfp_default.flac"></audio>
+          <p class="note">Curve 0.500 · range 0.500</p>
+          <a href="audio/voice1_residfp_default.flac" download>Download stock reSIDfp FLAC</a>
+        </div>
+        <div class="listening">
+          <h3 id="tuned-player">4383-tuned reSIDfp</h3>
+          <audio controls preload="none" aria-labelledby="tuned-player" src="audio/voice1_residfp_4383_curve375_range750.flac"></audio>
+          <p class="note">Curve 0.375 · range 0.750</p>
+          <a href="audio/voice1_residfp_4383_curve375_range750.flac" download>Download tuned reSIDfp FLAC</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <h2>The lower tone appears as the cutoff closes</h2>
+      <figure>
+        <a href="wizball_spectrogram.png"><img src="wizball_spectrogram.png" alt="Three spectrograms on the same scale and a cutoff trace. The tuned render alone shows strong half-frequency bands around 2, 5.5 and 13.5 seconds." width="1734" height="1258"></a>
+        <figcaption><strong>Figure 1.</strong> First 15 seconds. The shared color scale shows the bursts near the dotted 264 Hz line. The shaded interval is 5.50–5.85 s. The bottom plot is the SID register cutoff code, not cutoff frequency in Hz.</figcaption>
+      </figure>
+      <p>In the shaded interval, cutoff codes fall in the range <strong>77–122</strong> while the oscillator keeps running at <strong>513–540 Hz</strong>. A repeating alternation between successive filter-output cycles would double the period and produce the observed half-frequency component. The spectrum is consistent with that mechanism; it does not identify which part of the circuit model is responsible.</p>
+      <figure>
+        <a href="wizball_burst_and_settings.svg"><img src="wizball_burst_and_settings.svg" alt="Spectra show the tuned 264 Hz peak. Bars show −52 dB for hardware and stock, −48 dB for range only, −6 dB for curve only and −4 dB for curve plus range." width="1020" height="410"></a>
+        <figcaption><strong>Figure 2.</strong> Spectrum and setting isolation at 5.50–5.85 s. The left plot is normalized to each take’s lead-band power. The right plot compares summed power in the undertone band (245–285 Hz) with the lead band (485–560 Hz). Stock uses curve/range 0.500/0.500; the experiments set curve to 0.375, range to 0.750, or both.</figcaption>
+      </figure>
+      <h3>Cutoff fit and brightness are separate from the octave-down burst</h3>
+      <p>Stock reSIDfp’s second through fourth harmonics are roughly 5–8 dB stronger relative to the fundamental than on the 4383 over the opening drone (0:02–0:14). The tuned take closes that gap only slightly. Because the input pulse wave already contains harmonics, those measurements combine filter response with any added harmonic distortion. Across the entire aligned voice-1 cut, mean spectral-band error was <strong>3.0 dB stock</strong> versus <strong>3.6 dB tuned</strong>.</p>
+      <p class="note">The fit used an earlier low-pass cutoff sweep at resonance 0. Figure 1 uses 8,192-sample windows with a 1,024-sample hop at 48 kHz. The clips are aligned to VSID time with one fixed gain per emulator.</p>
+    </section>
+
+    <section id="spectrograms">
+      <h2>Real 4383 vs. the attempted fit</h2>
+      <figure>
+        <a href="4383_voice1_overview.png"><img src="4383_voice1_overview.png" alt="Stacked log-frequency spectrograms of the real 4383 and tuned reSIDfp across the full first filtered section." width="1734" height="901" loading="lazy"></a>
+        <figcaption><strong>Figure 3.</strong> Full voice-1 section, 0:00–1:39.5. Both panels use the same time axis, logarithmic frequency axis (110 Hz–6.5 kHz), and color scale. The shaded first 15 seconds are the passage examined above. This wider view is useful for comparing the relative strength of harmonics and sweeps as the melody develops.</figcaption>
+      </figure>
+      <figure>
+        <a href="4383_period_doubling_zoom.png"><img src="4383_period_doubling_zoom.png" alt="Zoomed spectrograms around 5.5 seconds. The tuned render shows additional bands near 264 and 790 Hz while the real chip mostly shows the shared 525 Hz lead." width="1734" height="841" loading="lazy"></a>
+        <figcaption><strong>Figure 4.</strong> Detail of the 5.5 s burst on a linear frequency scale. Both takes keep the lead near 525 Hz. The extra bands near <strong>264 Hz</strong> and <strong>790 Hz</strong> in the tuned take are near one-half and three-halves of the lead frequency, consistent with a doubled period.</figcaption>
+      </figure>
+      <p class="note">The overview uses 4,096-sample windows and 2,048-sample hops; the detail uses 8,192-sample windows and 384-sample hops. Each figure uses a shared color scale for the two recordings.</p>
+    </section>
+
+    <section id="schematic">
+      <h2>Where this happens in the 6581 filter</h2>
+      <figure>
+        <div class="schematic-scroll" tabindex="0" aria-label="Scrollable annotated schematic">
+          <svg viewBox="0 0 2000 1423" role="img" aria-labelledby="schematic-title schematic-description">
+            <title id="schematic-title">Annotated reverse-engineered 6581 schematic</title>
+            <desc id="schematic-description">Numbered callouts show the cutoff control, both integrators, the resonance feedback bank, and the three output mode switches. The numbered key follows the figure.</desc>
+            <image href="6581_filter_schematic.png" width="2000" height="1423"/>
+            <g class="schematic-leaders">
+              <path d="M1370 756 L1454 847 M1328 1103 L1282 1035 M1328 1103 L1282 1271 M1838 793 L1807 929 M1016 1088 L1067 1088 M1067 790 V1384 M1067 790 H1080 M1067 1384 H1080"/>
+            </g>
+            <g class="schematic-callouts">
+              <circle cx="1370" cy="756" r="26"/><text x="1370" y="756">1</text>
+              <circle cx="1328" cy="1103" r="26"/><text x="1328" y="1103">2</text>
+              <circle cx="1838" cy="793" r="26"/><text x="1838" y="793">3</text>
+              <circle cx="1016" cy="1088" r="26"/><text x="1016" y="1088">4</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 5.</strong> Reverse-engineered 6581 filter and output circuit, reproduced from the <a href="https://github.com/libsidplayfp/SID_schematics/wiki/6581-Filter-overview">SID_schematics wiki</a>. The drawing uses estimated component values from an R2 die reconstruction; it shows the topology, not measurements of this R3 4383. <a href="6581_filter_schematic.png">Open the full-size schematic.</a></figcaption>
+      </figure>
+      <ol>
+        <li><strong>Cutoff control:</strong> The <code>freq_control</code> line feeds the voltage-controlled resistances in both integrators. In reSIDfp, curve shifts this DAC voltage; range changes the modeled transistor conductance.</li>
+        <li><strong>Integrator stages:</strong> <code>CAP2</code> and <code>CAP1</code> sit in the two integrating stages. Their outputs are the BP and LP nodes, respectively.</li>
+        <li><strong>Feedback:</strong> The band-pass node feeds the <code>RES0–RES3</code> network back into the filter. The voltage-dependent integrators sit inside that loop, so changing their operating point can change the large-signal behavior as well as cutoff.</li>
+        <li><strong>Output:</strong> The HP, BP and LP taps have separate switches feeding the mixer. Wizball enables all three, which is why the earlier low-pass measurement alone does not predict the sound here.</li>
+      </ol>
+      <figure>
+        <a href="6581_filter_topology.svg"><img src="6581_filter_topology.svg" width="900" height="374" loading="lazy" alt="Xschem functional redraw showing the filter summer, two voltage-controlled integrators, band-pass resonance feedback, low-pass return, and the three mode switches feeding the output mixer."></a>
+        <figcaption><strong>Figure 6.</strong> Functional redraw in Xschem. The dashed lines carry the shared cutoff control; the solid lines show signal flow. This is an editable block-level drawing, not a transistor-level simulation. <a href="6581_filter_topology.sch" download>Download the Xschem source</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section id="progress">
+      <h2>What the damping test tells us</h2>
+      <div class="split">
+        <div>
+          <p>In the local <code>vice-gsync</code> reSIDfp-grue build, reducing global Q with the tuned curve and range quieted some bursts much more than others. Even at 70% Q, the 5.5 s burst remained far stronger than on the real chip. Global damping alone did not match this passage.</p>
+        </div>
+        <table>
+          <caption>Undertone level relative to the lead (dB)</caption>
+          <thead><tr><th scope="col">Q scale</th><th scope="col">~2.2 s</th><th scope="col">~5.7 s</th><th scope="col">~13.5 s</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1.00</th><td>−10.2</td><td>−4.0</td><td>−4.0</td></tr>
+            <tr><th scope="row">0.90</th><td>−20.8</td><td>−3.8</td><td>−4.3</td></tr>
+            <tr><th scope="row">0.70</th><td>−51.5</td><td>−12.5</td><td>−44.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>What a fix needs to preserve</h3>
+      <p>Keep stock reSIDfp as the baseline and use Wizball as the case where strong doubling should be absent. The next hardware reference is a passage where the real 4383 doubles subtly. Comparing both cases will let us check whether separate cutoff-shape adjustments, or changes to integrator conductance or damping, reproduce the onset and strength of the effect.</p>
+    </section>
+  </main>
+</body>
+</html>

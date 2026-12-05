@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="374" viewBox="0 120 900 374" version="1.1">
+<style type="text/css">
+.l0{
+ fill: #ffffff;
+  stroke: #ffffff;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l1{
+ fill: #0044ee;
+  stroke: #0044ee;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l2{
+  fill: none;
+  stroke: #aaaaaa;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l3{
+ fill: #222222; fill-opacity: 0.5;
+  stroke: #222222;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l4{
+ fill: #229900;
+  stroke: #229900;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l5{
+ fill: #bb2200;
+  stroke: #bb2200;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l6{
+ fill: #00ccee; fill-opacity: 0.5;
+  stroke: #00ccee;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l7{
+ fill: #ff0000; fill-opacity: 0.5;
+  stroke: #ff0000;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l8{
+ fill: #888800; fill-opacity: 0.5;
+  stroke: #888800;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l9{
+ fill: #00aaaa; fill-opacity: 0.5;
+  stroke: #00aaaa;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l10{
+ fill: #880088;
+  stroke: #880088;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l11{
+ fill: #00ff00; fill-opacity: 0.5;
+  stroke: #00ff00;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l12{
+ fill: #0000cc; fill-opacity: 0.5;
+  stroke: #0000cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l13{
+ fill: #666600; fill-opacity: 0.5;
+  stroke: #666600;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l14{
+  fill: none;
+  stroke: #557755;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l15{
+ fill: #aa2222; fill-opacity: 0.5;
+  stroke: #aa2222;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l16{
+ fill: #7ccc40; fill-opacity: 0.5;
+  stroke: #7ccc40;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l17{
+  fill: none;
+  stroke: #00ffcc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l18{
+ fill: #ce0097; fill-opacity: 0.5;
+  stroke: #ce0097;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l19{
+  fill: none;
+  stroke: #d2d46b;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l20{
+  fill: none;
+  stroke: #ef6158;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+.l21{
+  fill: none;
+  stroke: #fdb200;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.796479;
+}
+text {font-family: Sans-Serif;}
+</style>
+<rect class="l0" x="0" y="0" width="900" height="494"/>
+<text fill="#222222"  xml:space="preserve" font-size="26.0773" transform="translate(13.5, 158.755)" >6581 state-variable filter</text>
+<text fill="#222222"  xml:space="preserve" font-size="12.6552" transform="translate(13.5, 178.28)" >Signal-flow redraw · see the die-derived schematic for transistor and component details</text>
+<text fill="#222222"  xml:space="preserve" font-size="12.6552" transform="translate(24.5622, 277.102)" >Routed SID voices</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.1212" transform="translate(24.5622, 292.671)" >and external input</text>
+<text fill="#222222"  xml:space="preserve" font-size="13.0387" transform="translate(178.696, 281.138)" >Filter summer</text>
+<text fill="#222222"  xml:space="preserve" font-size="13.0387" transform="translate(320.292, 277.45)" >Integrator 1</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.1212" transform="translate(316.605, 292.671)" >FET VCR + CAP2</text>
+<text fill="#222222"  xml:space="preserve" font-size="13.0387" transform="translate(471.475, 277.45)" >Integrator 2</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.1212" transform="translate(467.788, 292.671)" >FET VCR + CAP1</text>
+<text fill="#222222"  xml:space="preserve" font-size="13.0387" transform="translate(686.082, 222.139)" >HP / BP / LP</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.1212" transform="translate(680.92, 241.785)" >switches + mixer</text>
+<text fill="#222222"  xml:space="preserve" font-size="12.6552" transform="translate(304.805, 343.475)" >Resonance gain</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.1212" transform="translate(318.079, 358.307)" >RES0–RES3</text>
+<text fill="#222222"  xml:space="preserve" font-size="13.0387" transform="translate(363.066, 433.796)" >Cutoff DAC / freq_control</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.3542" transform="translate(281.943, 269.851)" >HP</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.3542" transform="translate(426.489, 269.851)" >BP</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.3542" transform="translate(589.472, 269.851)" >LP</text>
+<text fill="#222222"  xml:space="preserve" font-size="13.0387" transform="translate(795.229, 226.564)" >Audio out</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.1212" transform="translate(187.545, 386.331)" >LP return</text>
+<text fill="#222222"  xml:space="preserve" font-size="12.2717" transform="translate(13.5, 485.461)" >Dashed lines: shared cutoff control, not audio. Filter-bypass and volume details omitted.</text>
+<path class="l4" d="M124.122 278.886L164.684 278.886"/>
+<path class="l4" d="M157.309 275.199L164.684 278.886"/>
+<path class="l4" d="M157.309 282.573L164.684 278.886"/>
+<path class="l4" d="M260.556 278.886L304.805 278.886"/>
+<path class="l4" d="M297.43 275.199L304.805 278.886"/>
+<path class="l4" d="M297.43 282.573L304.805 278.886"/>
+<path class="l4" d="M408.052 278.886L455.988 278.886"/>
+<path class="l4" d="M448.614 275.199L455.988 278.886"/>
+<path class="l4" d="M448.614 282.573L455.988 278.886"/>
+<path class="l4" d="M559.236 278.886L585.047 278.886"/>
+<path class="l4" d="M278.993 209.563L278.993 278.886"/>
+<path class="l4" d="M278.993 209.563L669.858 209.563"/>
+<path class="l4" d="M426.489 227.262L426.489 345.259"/>
+<path class="l4" d="M426.489 227.262L669.858 227.262"/>
+<path class="l4" d="M585.047 244.962L585.047 393.195"/>
+<path class="l4" d="M585.047 244.962L669.858 244.962"/>
+<path class="l4" d="M662.483 205.875L669.858 209.563"/>
+<path class="l4" d="M662.483 213.25L669.858 209.563"/>
+<path class="l4" d="M662.483 223.575L669.858 227.262"/>
+<path class="l4" d="M662.483 230.95L669.858 227.262"/>
+<path class="l4" d="M662.483 241.274L669.858 244.962"/>
+<path class="l4" d="M662.483 248.649L669.858 244.962"/>
+<path class="l4" d="M773.105 227.262L790.067 227.262"/>
+<path class="l4" d="M782.692 223.575L790.067 227.262"/>
+<path class="l4" d="M782.692 230.95L790.067 227.262"/>
+<path class="l4" d="M396.99 345.259L426.489 345.259"/>
+<path class="l4" d="M396.99 345.259L404.365 341.572"/>
+<path class="l4" d="M396.99 345.259L404.365 348.947"/>
+<path class="l4" d="M145.509 345.259L293.743 345.259"/>
+<path class="l4" d="M145.509 292.898L145.509 345.259"/>
+<path class="l4" d="M145.509 292.898L164.684 292.898"/>
+<path class="l4" d="M157.309 289.211L164.684 292.898"/>
+<path class="l4" d="M157.309 296.586L164.684 292.898"/>
+<path class="l4" d="M134.447 393.195L585.047 393.195"/>
+<path class="l4" d="M134.447 304.698L134.447 393.195"/>
+<path class="l4" d="M134.447 304.698L164.684 304.698"/>
+<path class="l4" d="M157.309 301.01L164.684 304.698"/>
+<path class="l4" d="M157.309 308.385L164.684 304.698"/>
+<path class="l4" stroke-dasharray="4.12989,4.12989" d="M430.177 404.258L430.177 411.632"/>
+<path class="l4" stroke-dasharray="4.12989,4.12989" d="M413.214 404.258L503.925 404.258"/>
+<path class="l4" stroke-dasharray="4.12989,4.12989" d="M356.428 301.01L356.428 312.073"/>
+<path class="l4" stroke-dasharray="4.12989,4.12989" d="M352.741 308.385L356.428 301.01"/>
+<path class="l4" stroke-dasharray="4.12989,4.12989" d="M356.428 301.01L360.116 308.385"/>
+<path class="l4" stroke-dasharray="4.12989,4.12989" d="M503.925 301.01L503.925 404.258"/>
+<path class="l4" stroke-dasharray="4.12989,4.12989" d="M500.237 308.385L503.925 301.01"/>
+<path class="l4" stroke-dasharray="4.12989,4.12989" d="M503.925 301.01L507.612 308.385"/>
+<path class="l4" stroke-dasharray="4.12989,4.12989" d="M413.214 312.073L413.214 404.258"/>
+<path class="l4" stroke-dasharray="4.12989,4.12989" d="M356.428 312.073L413.214 312.073"/>
+<path class="l4" d="M276.781 276.674L281.205 276.674L281.205 281.098L276.781 281.098L276.781 276.674z"/>
+<path class="l4" d="M424.277 276.674L428.702 276.674L428.702 281.098L424.277 281.098L424.277 276.674z"/>
+<path class="l4" d="M582.835 276.674L587.26 276.674L587.26 281.098L582.835 281.098L582.835 276.674z"/>
+<path class="l4" style="fill:none;" d="M13.5 256.762L124.122 256.762L124.122 301.01L13.5 301.01L13.5 256.762"/>
+<path class="l4" style="fill:none;" d="M164.684 256.762L260.556 256.762L260.556 312.073L164.684 312.073L164.684 256.762"/>
+<path class="l4" style="fill:none;" d="M304.805 256.762L408.052 256.762L408.052 301.01L304.805 301.01L304.805 256.762"/>
+<path class="l4" style="fill:none;" d="M455.988 256.762L559.236 256.762L559.236 301.01L455.988 301.01L455.988 256.762"/>
+<path class="l4" style="fill:none;" d="M669.858 199.238L773.105 199.238L773.105 254.549L669.858 254.549L669.858 199.238"/>
+<path class="l4" style="fill:none;" d="M293.743 326.822L396.99 326.822L396.99 363.696L293.743 363.696L293.743 326.822"/>
+<path class="l4" style="fill:none;" d="M345.366 411.632L514.987 411.632L514.987 449.981L345.366 449.981L345.366 411.632"/>
+</svg>
